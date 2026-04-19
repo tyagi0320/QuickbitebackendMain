@@ -4,6 +4,11 @@ from app.core.config import settings
 
 async def auth_middleware(request: Request, call_next):
 
+    print("---- MIDDLEWARE START ----")
+    print("PATH:", request.url.path)
+    print("AUTH HEADER:", request.headers.get("Authorization"))
+
+
     ##This portion of code is for debugging render cors error
     ###################################################################
      # 1. Standard Practice: Skip CORS preflight requests
